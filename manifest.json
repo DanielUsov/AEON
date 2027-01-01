@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
   "name": "AEON",
-  "version": "1.0.0",
-  "description": "Copy all tab URLs from the current window with one click.",
+  "version": "1.1.0",
+  "description": "Copy all tab URLs from the current window or open clipboard links as tabs.",
   "minimum_chrome_version": "116",
-  "permissions": ["tabs", "offscreen", "clipboardWrite", "notifications"],
+  "permissions": ["tabs", "offscreen", "clipboardWrite", "clipboardRead", "notifications"],
   "background": {
     "service_worker": "background.js"
   },
@@ -15,7 +15,8 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "AEON — Copy all tabs",
+    "default_title": "AEON — Copy or paste tabs",
+    "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png"

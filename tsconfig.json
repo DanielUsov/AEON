@@ -7,5 +7,5 @@
     "target": "ES2022",
     "types": []
   },
-  "files": ["chrome.d.ts", "background.js", "offscreen.js"]
+  "files": ["chrome.d.ts", "background.js", "offscreen.js", "popup.js"]
 }

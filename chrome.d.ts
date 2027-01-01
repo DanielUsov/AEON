@@ -2,6 +2,7 @@
 interface AeonTab {
   windowId: number;
   index: number;
+  active?: boolean;
   url?: string;
 }
 
@@ -10,14 +11,49 @@ interface CopyTabUrls {
   text: string;
 }
 
+interface CopyWindowUrls {
+  type: 'copy-window-urls';
+  windowId: number;
+}
+
+interface PasteTabUrls {
+  type: 'paste-tab-urls';
+  windowId: number;
+  text: string;
+}
+
+interface PasteClipboardError {
+  type: 'paste-clipboard-error';
+}
+
+interface CopyWindowError {
+  type: 'copy-window-error';
+}
+
+interface PasteWindowError {
+  type: 'paste-window-error';
+}
+
+type PopupRequest =
+  | CopyWindowUrls
+  | PasteTabUrls
+  | PasteClipboardError
+  | CopyWindowError
+  | PasteWindowError;
+
 declare const chrome: {
-  action: {
-    onClicked: {
-      addListener(listener: (tab: AeonTab) => void): void;
-    };
-  };
   tabs: {
-    query(filter: { windowId: number }): Promise<AeonTab[]>;
+    query(filter: {
+      windowId?: number;
+      active?: boolean;
+      currentWindow?: boolean;
+    }): Promise<AeonTab[]>;
+    create(options: {
+      windowId?: number;
+      index?: number;
+      url: string;
+      active?: boolean;
+    }): Promise<AeonTab>;
   };
   notifications: {
     create(id: string, options: {
@@ -33,13 +69,13 @@ declare const chrome: {
       contextTypes: 'OFFSCREEN_DOCUMENT'[];
       documentUrls: string[];
     }): Promise<unknown[]>;
-    sendMessage(message: CopyTabUrls): Promise<unknown>;
+    sendMessage(message: CopyTabUrls | PopupRequest): Promise<unknown>;
     onMessage: {
       addListener(
         listener: (
           message: unknown,
           sender: unknown,
-          sendResponse: (copied: boolean) => void,
+          sendResponse: (response?: unknown) => void,
         ) => void,
       ): void;
     };

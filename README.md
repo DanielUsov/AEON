@@ -9,12 +9,13 @@
 
 ## About
 
-AEON is a lightweight Chrome extension that copies the URLs of all open tabs in the current window to your clipboard with a single click.
+AEON is a lightweight Chrome extension that copies the URLs of all open tabs in the current window to your clipboard, or opens every URL from your clipboard as a tab in the current window.
 
 ## Features
 
 - Copy all tab URLs from the current window in one click.
 - Paste the copied URLs wherever you need them.
+- Open every URL from your clipboard in the current window, one URL per tab.
 - No manual copying, one tab at a time.
 
 ## Installation
@@ -27,21 +28,23 @@ AEON is a lightweight Chrome extension that copies the URLs of all open tabs in 
 
 ## Usage
 
-1. Open the browser window containing the tabs you want to copy.
-2. Click the AEON extension icon.
-3. Paste the copied URLs into a document, note, message, or any other destination.
+1. Open the browser window with the tabs you want to copy or where you want to open links.
+2. Click the AEON extension icon to open the popup.
+3. Choose **Copy** or **Paste**; the popup closes right away.
 
-AEON copies available URLs in tab order, one per line. If Chrome exposes no URLs for that window, the current clipboard contents are preserved.
+**Copy** copies the available URLs of all tabs in the active window in tab order, one per line. If Chrome exposes no URLs for that window, the current clipboard contents are preserved.
 
-A Chrome notification reports how many URLs were copied, whether the window had no available URLs, or whether the copy failed.
+**Paste** reads the clipboard, expecting one URL per line in the same format that **Copy** produces. Each openable URL (HTTP, HTTPS, `file:`, or extension pages) is opened in its own new tab right after the active tab, in clipboard order. Empty, invalid, or unsupported lines are skipped. If the clipboard has no openable URLs, no tabs are opened.
 
-AEON copies URLs to your clipboard; it does not maintain a session archive or restore tabs automatically.
+A Chrome notification reports how many URLs were copied or opened, whether no URLs were available, or whether the action failed.
+
+AEON copies URLs to your clipboard and opens clipboard URLs as tabs; it does not maintain a session archive or restore tabs automatically.
 
 ## Development
 
 Load the repository directly in Chrome. The extension uses JavaScript with JSDoc and strict TypeScript checking.
 
-- Run `node --test --test-isolation=none` with Node.js 24 to exercise the worker and clipboard page using Chrome API doubles.
+- Run `node --test --test-isolation=none` with Node.js 24 to exercise the popup, worker, and clipboard page using Chrome API doubles.
 - Run `tsc -p tsconfig.json` with TypeScript 5.9 to check the extension scripts.
 
 ## Author
